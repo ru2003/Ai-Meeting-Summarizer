@@ -1,10 +1,12 @@
 package com.example.ai_meeting_summarizer.dto;
 
-
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
 public class SummarizeRequest {
-    private String transcript;
-    private String instruction;
+    @NotBlank(message = "Text cannot be blank")
+    private String text;
+
+    private String instruction = "Summarize key points"; // Default value
 }
